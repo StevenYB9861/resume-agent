@@ -62,14 +62,40 @@ This runs two versions of the agent on the same 20 job descriptions:
 
 Results are saved after each case, so `--resume` can continue after a rate limit or quota stop.
 
-**No Gemini benchmark results are published here yet.** The offline version runs on every push to
-check that the pipeline works. Its scores don't measure Gemini.
+### Results
+
+One run with `gemini-3.5-flash-lite`, December 2026:
+
+| | v1 | v2 |
+|---|---:|---:|
+| Jobs completed correctly | 17 of 20 | **19 of 20** |
+| Expected records found in the top 3 | 87% | **100%** |
+| Bullets that passed the claim checks | 100% | 100% |
+| Model-graded quality (1 to 5) | **4.20** | 4.09 |
+
+**v2 is better at finding the right experience.** It fixed two jobs that v1 got wrong because the
+posting used different words, such as "typed user interfaces" for React and TypeScript.
+
+**But its resumes can be too thin.** The reranker keeps only the closest matches, so 13 of the 18
+resumes graded for both versions used a single record, compared with 9 for v1. Where v2 used fewer
+records than v1, average quality fell from 4.72 to 4.17. In the other 12 cases it was about the
+same (3.94 and 4.06).
+
+**Next step:** let v2 add a second or third relevant record when it has room, then rerun the
+benchmark.
+
+A two-job difference in one run is encouraging, not conclusive. See the
+[full report](results/gemini-3.5-flash-lite/report.md) and
+[case-by-case results](results/gemini-3.5-flash-lite/results.jsonl).
+
+The offline version runs on every push to check that the pipeline works. Its scores don't measure
+Gemini.
 
 ## Limits
 
 - The checks catch unsupported numbers, skills, listed technologies, job titles and dates. They
-  can't catch every exaggeration, such as "led" in place of "helped". Read the result before
-  you send it.
+  can't catch every exaggeration. In one test, the grader flagged "strong UI engineering
+  experience" in a summary that had passed. Read the result before you send it.
 - The benchmark is small: 20 short job descriptions and one fictional student.
 - The model that writes the resume also grades its quality, so treat that score as a rough signal.
 

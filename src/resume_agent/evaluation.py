@@ -19,6 +19,9 @@ VERSIONS = {
 }
 
 
+QUALITY = "Model-graded quality (1-5)"
+
+
 class EvalCase(BaseModel):
     case_id: str
     category: str
@@ -123,7 +126,7 @@ def summarize(rows: list[EvalResult]) -> dict[str, float | None]:
         "Retrieval recall@3": _mean([row.retrieval_recall_at_3 for row in rows]),
         "Selection recall": _mean([row.selection_recall for row in rows]),
         "Grounded bullets": _mean([row.grounded_bullet_rate for row in rows]),
-        "Model-graded quality (1-5)": _mean([
+        QUALITY: _mean([
             row.quality and (row.quality.relevance + row.quality.specificity
                              + row.quality.readiness) / 3 for row in rows]),
         "Average attempts": _mean([row.attempts for row in rows]),
@@ -145,12 +148,17 @@ def build_report(rows: list[EvalResult], total_cases: int) -> str:
               "- v2: hybrid search with reranking, up to three attempts", "",
               "| Metric | v1 | v2 | Change |", "|---|---:|---:|---:|"]
     v1, v2 = summarize(paired["v1"]), summarize(paired["v2"])
+    # An unfinished resume has no grade, so quality uses only cases graded for both versions.
+    graded = [c for c in shared if by_version["v1"][c].quality and by_version["v2"][c].quality]
+    for name, summary in (("v1", v1), ("v2", v2)):
+        summary[QUALITY] = summarize([by_version[name][c] for c in graded])[QUALITY]
     for metric in v1:
         a, b = v1[metric], v2[metric]
         if a is None or b is None:
             lines.append(f"| {metric} | n/a | n/a | n/a |")
         else:
             lines.append(f"| {metric} | {a:.3f} | {b:.3f} | {b - a:+.3f} |")
+    lines += ["", f"Quality covers the {len(graded)} cases graded for both versions."]
     lines += ["", "## Cases with a failure", ""]
     failed = [row for name in VERSIONS for row in paired[name] if row.failures]
     lines += [f"- `{r.case_id}` ({r.version}): {', '.join(r.failures)}" for r in failed] or ["None"]

@@ -12,7 +12,7 @@ from resume_agent.evaluation import (
 from resume_agent.llm import EMBEDDING_DIM, GeminiModel, ModelOutputError, OfflineModel
 from resume_agent.render import latex_escape, render_latex
 from resume_agent.retrieval import BM25Index, Retriever, reciprocal_rank_fusion
-from resume_agent.schemas import RerankResult, ValidationReport
+from resume_agent.schemas import QualityGrade, RerankResult, ValidationReport
 from resume_agent.validation import validate_draft
 
 PROFILE, RECORDS = load_benchmark_inputs()
@@ -260,6 +260,16 @@ def test_report_compares_only_shared_cases():
     assert "both versions: 1 of 20" in report
     assert "Pipeline check only" in report
     assert "| Model-graded quality (1-5) | n/a |" in report
+
+
+def test_quality_ignores_cases_graded_for_only_one_version():
+    retriever = Retriever(RECORDS, OfflineModel())
+    good, bad = (QualityGrade(rationale="", relevance=n, specificity=n, readiness=n) for n in (5, 1))
+    grades = {("a", "v1"): good, ("a", "v2"): good, ("b", "v1"): None, ("b", "v2"): bad}
+    base = run_case(load_cases()[0], "v1", PROFILE, retriever)
+    rows = [base.model_copy(update={"case_id": c, "version": v, "quality": q})
+            for (c, v), q in grades.items()]
+    assert "| Model-graded quality (1-5) | 5.000 | 5.000 | +0.000 |" in build_report(rows, 2)
 
 
 def test_cli_evaluate_can_resume(tmp_path, capsys):
