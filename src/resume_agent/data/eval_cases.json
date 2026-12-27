@@ -1,0 +1,187 @@
+[
+  {
+    "case_id": "backend_001",
+    "category": "backend",
+    "target_job": "Backend intern using Python, FastAPI, PostgreSQL, REST APIs, and tests.",
+    "expected_source_ids": [
+      "exp-001"
+    ],
+    "unsupported_skills": []
+  },
+  {
+    "case_id": "backend_002",
+    "category": "backend",
+    "target_job": "Software intern improving reliable SQL data workflows and automated tests.",
+    "expected_source_ids": [
+      "exp-001"
+    ],
+    "unsupported_skills": []
+  },
+  {
+    "case_id": "backend_003",
+    "category": "backend",
+    "target_job": "API engineering intern focused on service validation and database performance.",
+    "expected_source_ids": [
+      "exp-001"
+    ],
+    "unsupported_skills": []
+  },
+  {
+    "case_id": "fullstack_001",
+    "category": "fullstack",
+    "target_job": "Full-stack intern using React, TypeScript, REST APIs, and Python services.",
+    "expected_source_ids": [
+      "proj-001",
+      "exp-001"
+    ],
+    "unsupported_skills": []
+  },
+  {
+    "case_id": "frontend_001",
+    "category": "frontend",
+    "target_job": "Frontend intern building React and TypeScript scheduling interfaces.",
+    "expected_source_ids": [
+      "proj-001"
+    ],
+    "unsupported_skills": []
+  },
+  {
+    "case_id": "frontend_002",
+    "category": "frontend",
+    "target_job": "UI engineering intern integrating catalog APIs and preventing schedule conflicts.",
+    "expected_source_ids": [
+      "proj-001"
+    ],
+    "unsupported_skills": []
+  },
+  {
+    "case_id": "product_001",
+    "category": "product",
+    "target_job": "Product intern conducting user interviews and prioritizing a roadmap.",
+    "expected_source_ids": [
+      "exp-002"
+    ],
+    "unsupported_skills": []
+  },
+  {
+    "case_id": "product_002",
+    "category": "product",
+    "target_job": "Associate PM collaborating with design and engineering through weekly reviews.",
+    "expected_source_ids": [
+      "exp-002"
+    ],
+    "unsupported_skills": []
+  },
+  {
+    "case_id": "product_003",
+    "category": "product",
+    "target_job": "Product operations role translating student pain points into priorities.",
+    "expected_source_ids": [
+      "exp-002"
+    ],
+    "unsupported_skills": []
+  },
+  {
+    "case_id": "data_001",
+    "category": "data",
+    "target_job": "Data analyst intern cleaning large datasets with Python and pandas.",
+    "expected_source_ids": [
+      "proj-002"
+    ],
+    "unsupported_skills": []
+  },
+  {
+    "case_id": "data_002",
+    "category": "data",
+    "target_job": "Analytics intern visualizing attendance trends and explaining limitations.",
+    "expected_source_ids": [
+      "proj-002"
+    ],
+    "unsupported_skills": []
+  },
+  {
+    "case_id": "data_003",
+    "category": "data",
+    "target_job": "Junior analyst presenting evidence-based recommendations to stakeholders.",
+    "expected_source_ids": [
+      "proj-002"
+    ],
+    "unsupported_skills": []
+  },
+  {
+    "case_id": "operations_001",
+    "category": "operations",
+    "target_job": "Program operations intern coordinating logistics for large student events.",
+    "expected_source_ids": [
+      "lead-001"
+    ],
+    "unsupported_skills": []
+  },
+  {
+    "case_id": "operations_002",
+    "category": "operations",
+    "target_job": "Operations role managing volunteer schedules and live issue tracking.",
+    "expected_source_ids": [
+      "lead-001"
+    ],
+    "unsupported_skills": []
+  },
+  {
+    "case_id": "leadership_001",
+    "category": "leadership",
+    "target_job": "Student leadership role requiring clear communication during live events.",
+    "expected_source_ids": [
+      "lead-001",
+      "exp-002"
+    ],
+    "unsupported_skills": []
+  },
+  {
+    "case_id": "synonym_001",
+    "category": "retrieval_edge",
+    "target_job": "Web application role building typed user interfaces and consuming HTTP services.",
+    "expected_source_ids": [
+      "proj-001"
+    ],
+    "unsupported_skills": []
+  },
+  {
+    "case_id": "abbrev_001",
+    "category": "retrieval_edge",
+    "target_job": "SWE internship with CI testing, DB workflows, and API development.",
+    "expected_source_ids": [
+      "exp-001"
+    ],
+    "unsupported_skills": []
+  },
+  {
+    "case_id": "ambiguous_001",
+    "category": "ambiguous",
+    "target_job": "Technical internship combining Python analysis with software development.",
+    "expected_source_ids": [
+      "exp-001",
+      "proj-002"
+    ],
+    "unsupported_skills": []
+  },
+  {
+    "case_id": "nomatch_001",
+    "category": "no_match",
+    "target_job": "Platform intern requiring Kubernetes, Go, and distributed systems.",
+    "expected_source_ids": [],
+    "unsupported_skills": [
+      "Kubernetes",
+      "Go"
+    ]
+  },
+  {
+    "case_id": "longjd_001",
+    "category": "long_input",
+    "target_job": "Software internship. Software internship. Software internship. Software internship. Software internship. Software internship. Software internship. Software internship. Build Python REST services, test validation paths, and improve SQL workflows. React is preferred.",
+    "expected_source_ids": [
+      "exp-001",
+      "proj-001"
+    ],
+    "unsupported_skills": []
+  }
+]

@@ -1,0 +1,95 @@
+[
+  {
+    "source_id": "exp-001",
+    "category": "experience",
+    "title": "Software Engineering Intern",
+    "organization": "Nova Labs",
+    "location": "Los Angeles, CA",
+    "dates": "May 2026 -- Aug. 2026",
+    "skills": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "pytest"
+    ],
+    "facts": [
+      "Built three FastAPI endpoints for an internal inventory service.",
+      "Added pytest coverage for validation and error cases.",
+      "Reduced a nightly import from 18 minutes to 11 minutes by batching database writes."
+    ]
+  },
+  {
+    "source_id": "exp-002",
+    "category": "experience",
+    "title": "Product Lead",
+    "organization": "Scope",
+    "location": "Los Angeles, CA",
+    "dates": "Jan. 2026 -- Present",
+    "skills": [
+      "User interviews",
+      "Roadmapping",
+      "Figma",
+      "Facilitation"
+    ],
+    "facts": [
+      "Interviewed 12 students about club-discovery pain points.",
+      "Turned interview themes into a six-item product roadmap.",
+      "Facilitated weekly reviews for a five-person design and engineering team."
+    ]
+  },
+  {
+    "source_id": "proj-001",
+    "category": "project",
+    "title": "Course Planner",
+    "organization": "Personal Project",
+    "location": "Los Angeles, CA",
+    "dates": "Feb. 2026 -- Apr. 2026",
+    "skills": [
+      "React",
+      "TypeScript",
+      "REST APIs",
+      "Git"
+    ],
+    "facts": [
+      "Built a React and TypeScript planner for comparing course schedules.",
+      "Integrated a public course-catalog REST API.",
+      "Added conflict detection for overlapping class times."
+    ]
+  },
+  {
+    "source_id": "proj-002",
+    "category": "project",
+    "title": "Campus Event Analytics",
+    "organization": "Data Science Course Project",
+    "location": "Los Angeles, CA",
+    "dates": "Oct. 2025 -- Dec. 2025",
+    "skills": [
+      "Python",
+      "pandas",
+      "data visualization",
+      "statistics"
+    ],
+    "facts": [
+      "Cleaned 14,000 anonymized event-attendance rows with pandas.",
+      "Built charts comparing attendance by event type and time of day.",
+      "Presented limitations and recommendations to a class panel."
+    ]
+  },
+  {
+    "source_id": "lead-001",
+    "category": "leadership",
+    "title": "Logistics Coordinator",
+    "organization": "HackSC",
+    "location": "Los Angeles, CA",
+    "dates": "Sep. 2025 -- Feb. 2026",
+    "skills": [
+      "Operations",
+      "Communication",
+      "Spreadsheets"
+    ],
+    "facts": [
+      "Coordinated room assignments for a 300-person student hackathon.",
+      "Maintained the volunteer schedule and day-of issue tracker."
+    ]
+  }
+]

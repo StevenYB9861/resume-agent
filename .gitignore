@@ -1,0 +1,12 @@
+# Keys and personal resume data stay on your computer
+.env
+.env.*
+private/
+output/
+
+.venv/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+dist/
+.DS_Store

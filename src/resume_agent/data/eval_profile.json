@@ -1,0 +1,13 @@
+{
+  "name": "Alex Rivera",
+  "email": "alex.rivera@example.com",
+  "phone": "(555) 010-2048",
+  "linkedin": "linkedin.com/in/alexrivera",
+  "github": "github.com/alexrivera",
+  "education": {
+    "school": "University of Southern California",
+    "location": "Los Angeles, CA",
+    "degree": "B.S. in Computer Science",
+    "dates": "Expected May 2028"
+  }
+}

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "resume-agent"
+version = "0.1.0"
+description = "Tailors a resume to a job using only verified experience, and stops when the evidence isn't there."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["google-genai>=1.0", "pydantic>=2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+resume-agent = "resume_agent.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/resume_agent"]

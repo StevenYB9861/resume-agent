@@ -1,0 +1,6 @@
+Software Engineering Intern
+
+We are looking for a student who can build reliable Python services, work with
+REST APIs and SQL databases, write automated tests, communicate with teammates,
+and improve the performance of production workflows. React or TypeScript
+experience is a plus.
