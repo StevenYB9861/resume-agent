@@ -31,7 +31,7 @@ jobs:
           --profile examples/profile.json --experience examples/experience.json
       - run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends texlive-latex-extra texlive-fonts-recommended poppler-utils
       - run: pdflatex -interaction=nonstopmode -halt-on-error -output-directory=output output/resume.tex
-      - run: pdfinfo output/resume.pdf | grep -E "^Pages: +1$"
+      - run: test "$(pdfinfo output/resume.pdf | awk '/^Pages/ {print $2}')" = 1
       - uses: actions/upload-artifact@v4
         with:
           name: sample-resume
